@@ -12,9 +12,9 @@ services:
   # Frontend Service
   - type: web
     name: servicedesk-frontend
-    env: static
-    buildCommand: cd client && npm run build
-    staticPublishPath: ./client/build
+    env: node
+    buildCommand: cd client && npm install && npm run build
+    startCommand: cd client && npx serve -s build -l 3000
     envVars:
       - key: REACT_APP_API_URL
         value: https://servicedesk-backend-ayp0.onrender.com/api
