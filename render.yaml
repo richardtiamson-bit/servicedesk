@@ -1,0 +1,20 @@
+services:
+  # Backend Service
+  - type: web
+    name: servicedesk-backend
+    env: node
+    buildCommand: cd server && npm install
+    startCommand: cd server && npm start
+    envVars:
+      - key: PORT
+        value: 5000
+
+  # Frontend Service
+  - type: web
+    name: servicedesk-frontend
+    env: static
+    buildCommand: cd client && npm run build
+    staticPublishPath: ./client/build
+    envVars:
+      - key: REACT_APP_API_URL
+        value: https://servicedesk-backend-ayp0.onrender.com/api
