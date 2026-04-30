@@ -14,7 +14,7 @@ services:
     name: servicedesk-frontend
     env: node
     buildCommand: cd client && npm install && npm run build
-    startCommand: cd client && npx serve -s build -l 3000
+    startCommand: cd client && npm start
     envVars:
       - key: REACT_APP_API_URL
         value: https://servicedesk-backend-ayp0.onrender.com/api
